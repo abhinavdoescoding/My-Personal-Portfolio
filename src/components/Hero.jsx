@@ -10,10 +10,10 @@ const Hero = () => {
     const link = document.createElement('a');
     
     // Path to your CV file in the public folder
-    link.href = '/Abhinav_Kumar_CV.pdf';
+    link.href = '/Abhinav Kumar CV.pdf';
     
     // The filename that will be used when downloading
-    link.download = 'Abhinav_Kumar_CV.pdf';
+    link.download = 'Abhinav Kumar CV.pdf';
     
     // Append to body, click, and remove
     document.body.appendChild(link);
