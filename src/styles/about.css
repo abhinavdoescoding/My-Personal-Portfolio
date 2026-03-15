@@ -1,0 +1,93 @@
+#about {
+  border-top: 1px solid var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-text p {
+  color: #b0ada8;
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.about-text p strong {
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px;
+  transition: border-color .2s, background .2s;
+}
+
+.stat-card:hover {
+  border-color: var(--accent);
+  background: var(--surface2);
+}
+
+.stat-value {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  letter-spacing: -.04em;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  margin: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  transition: border-color .2s, color .2s;
+  text-decoration: none;
+}
+
+.contact-pill:hover { 
+  border-color: var(--accent); 
+  color: var(--accent); 
+}
+
+.contact-pill .dot { 
+  width: 6px; 
+  height: 6px; 
+  background: var(--accent); 
+  border-radius: 50%; 
+}
+
+.contact-pills-container { 
+  margin-top: 28px; 
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

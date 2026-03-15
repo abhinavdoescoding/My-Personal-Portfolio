@@ -1,0 +1,73 @@
+#skills { 
+  background: var(--surface); 
+  border-top: 1px solid var(--border); 
+  border-bottom: 1px solid var(--border); 
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.skill-group {
+  background: var(--bg);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  transition: background .2s;
+}
+
+.skill-group:hover { 
+  background: var(--surface2); 
+}
+
+.skill-group::before {
+  content: '';
+  position: absolute;
+  top: 0; 
+  left: 0; 
+  right: 0;
+  height: 3px;
+  background: var(--group-accent, var(--accent));
+}
+
+.skill-group:nth-child(2) { 
+  --group-accent: var(--accent2); 
+}
+
+.skill-group-icon {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.skill-group-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -.01em;
+  margin-bottom: 24px;
+  color: var(--group-accent, var(--accent));
+}
+
+.skill-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  color: #b0ada8;
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: .04em;
+  margin: 3px 3px 3px 0;
+  transition: border-color .2s, color .2s;
+}
+
+.skill-group:hover .skill-tag {
+  border-color: color-mix(in srgb, var(--group-accent, var(--accent)) 30%, var(--border));
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}

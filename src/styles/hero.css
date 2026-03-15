@@ -1,0 +1,125 @@
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: .4;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 0%, transparent 100%);
+}
+
+.hero-accent-blob {
+  position: absolute;
+  top: 10%; 
+  right: -10%;
+  width: 600px; 
+  height: 600px;
+  background: radial-gradient(circle, rgba(212,255,71,.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: blobpulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes blobpulse {
+  from { transform: scale(1) translate(0,0); }
+  to   { transform: scale(1.1) translate(-20px, 20px); }
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  animation: fadeup .8s .1s both;
+}
+
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(56px, 8vw, 120px);
+  line-height: .92;
+  letter-spacing: -.04em;
+  animation: fadeup .8s .2s both;
+}
+
+.hero-name em {
+  font-style: normal;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-tagline {
+  margin-top: 32px;
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 500px;
+  animation: fadeup .8s .35s both;
+}
+
+.hero-cta-row {
+  margin-top: 48px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  animation: fadeup .8s .5s both;
+  flex-wrap: wrap;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 48px; 
+  right: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  animation: fadeup .8s .7s both;
+}
+
+.scroll-line {
+  width: 1px; 
+  height: 50px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  animation: scrollline 2s ease-in-out infinite;
+}
+
+@keyframes scrollline {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(.5); opacity: .5; }
+}
+
+@keyframes fadeup {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  #hero { 
+    padding: 0 24px 72px; 
+  }
+  
+  .hero-name { 
+    font-size: clamp(40px, 12vw, 80px); 
+  }
+  
+  .hero-scroll-hint { 
+    right: 24px; 
+  }
+}
